@@ -18,6 +18,9 @@ infrastructure, using native MQTT Discovery.
 - DNS resolution monitoring
 - ICMP latency and packet loss
 - Linux network and conntrack diagnostics
+- Optional dual-WAN resilience monitoring
+- Historical WAN quality and DNS measurements
+- Recorded failover and failback execution durations
 - Raspberry Pi power and temperature diagnostics
 - Host uptime and boot identification
 - Persistent observed reboot counters
@@ -203,6 +206,13 @@ Monitoring agents collect independent measurements. The correlation engine compa
 
 ## Network Resilience
 
+**Hardware-validated with linux-dual-wan-failover
+v0.15.0, v0.15.1, v0.15.2 and v0.15.3.**
+
+The external Linux monitoring agent integrates WAN
+diagnostics and historical network measurements into
+Home Assistant without controlling routing decisions.
+
 Optional read-only monitoring for
 [linux-dual-wan-failover](https://github.com/fidpa/linux-dual-wan-failover).
 
@@ -221,5 +231,40 @@ Features:
 - Read-only operation
 - Optional configuration
 - No additional MQTT infrastructure
+- Read-only SQLite event history
+- Atomic SQLite snapshot export
+- WAN latency, packet loss and jitter
+- DNS performance monitoring
+- Actual routing execution duration when available
+
+### Latest hardware validation
+
+Validated on November 28, 2026 using
+Infrastructure HA Monitor v1.1.0 and
+linux-dual-wan-failover v0.15.3.
+
+| Measurement | Observed result |
+| --- | ---: |
+| Failover execution | 226 ms |
+| Failback execution | 214 ms |
+| Registered Home Assistant entities | 53 |
+| Populated entity states | 51 |
+| Unavailable entities | 0 |
+| Recorded failovers | 5 |
+| Recorded failbacks | 5 |
+| Historical status, quality and DNS rows | 1,285 |
+
+The execution duration does not include outage
+detection time or the failback stability period.
+
+The original incorrect DHCP route behavior was
+not observed during the simulated v0.15.3
+regression cycle.
+
+The upstream state files and SQLite schema are
+internal implementation details, not a stable
+public API. Compatibility is independently
+validated by this project and is not guaranteed
+for future upstream versions.
 
 See [Network Resilience documentation](docs/network-resilience.md).
