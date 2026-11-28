@@ -5,6 +5,13 @@ import time
 
 from dynamic_edges import DynamicEdges
 
+from network_resilience_history import (
+    DEFAULT_DATABASE,
+    FIELDS as NETWORK_HISTORY_FIELDS,
+    collect_network_history,
+)
+
+
 from network_resilience import (
     DEFAULT_STATE_DIR,
     FIELDS as NETWORK_RESILIENCE_FIELDS,
@@ -32,6 +39,27 @@ class ExtendedMonitor:
 
 
     def tasks(self):
+        history = self.config.get(
+            "network_resilience_history", {}
+        )
+
+        if history.get("enabled", False):
+            yield (
+                "Network Resilience History",
+                collect_network_history,
+                (
+                    history.get(
+                        "database", DEFAULT_DATABASE
+                    ),
+                    history.get(
+                        "state_dir", str(DEFAULT_STATE_DIR)
+                    ),
+                    history.get("max_age", 180),
+                ),
+                30,
+                NETWORK_HISTORY_FIELDS,
+            )
+
         resilience = self.config.get(
             "network_resilience", {}
         )

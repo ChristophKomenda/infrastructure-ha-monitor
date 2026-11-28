@@ -117,3 +117,44 @@ Linux Dual WAN Failover is maintained by fidpa.
 
 This integration builds on the upstream project's
 shared WAN state architecture.
+
+## Historical Network Analytics
+
+Enable optional SQLite monitoring in config.json:
+
+    "network_resilience_history": {
+        "enabled": true,
+        "max_age": 180
+    }
+
+Historical monitoring opens the collector database
+in SQLite read-only mode.
+
+It provides:
+
+- Recorded failover and failback counts
+- Last recorded event timestamps
+- Reported switching duration
+- WAN latency and packet loss
+- Jitter and gateway reachability
+- WAN quality scores
+- DNS resolver performance
+- DNS failure and timeout metrics
+- Measurement freshness
+
+Missing and stale measurements are not interpreted
+as zero.
+
+Known upstream timeout sentinel values are excluded
+from latency readings.
+
+DNS timestamps are interpreted as UTC. WAN quality
+timestamps use the collector host's local timezone.
+Run the reader in the same timezone as the collector.
+
+Recorded event counts describe the available database
+history, not guaranteed lifetime event totals.
+
+An empty WAN-quality table does not mean zero latency.
+Database accessibility depends on local filesystem
+and SQLite permissions.
