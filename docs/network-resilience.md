@@ -1,7 +1,23 @@
 # Network Resilience
 
 Optional read-only monitoring for
-linux-dual-wan-failover v0.15.0.
+linux-dual-wan-failover.
+
+Independently hardware-validated upstream versions:
+
+| Version | Validation |
+| --- | --- |
+| v0.15.0 | Physical failover, failback and reboot |
+| v0.15.1 | Physical failover and failback |
+| v0.15.2 | Prometheus export and live monitoring |
+| v0.15.3 | Simulated outage, failback and HA duration reporting |
+
+Infrastructure HA Monitor v1.1.0 requires no source
+code changes for the tested v0.15.3 deployment.
+
+These results describe the tested environment,
+not a guarantee of compatibility with every
+configuration or future release.
 
 Upstream:
 https://github.com/fidpa/linux-dual-wan-failover
@@ -16,6 +32,18 @@ and publishes diagnostics using MQTT Discovery.
 
 No routing commands are executed.
 No upstream state files are modified.
+
+### Upstream compatibility contract
+
+The upstream WAN state files and collector SQLite
+schema are internal coordination interfaces.
+
+They may change without notice. This project
+maintains its own compatibility checks and does
+not require upstream to preserve these interfaces.
+
+There is no claim of official upstream integration
+support or endorsement.
 
 ## Configuration
 
@@ -104,12 +132,14 @@ appropriately by the administrator.
 
 ## Planned extensions
 
-- Read-only SQLite historical metrics
-- WAN latency and packet loss
-- Failover event history
-- Home Assistant dashboard examples
-- Physical failover and failback validation
-- HAOS packaging validation
+- Additional compatibility regression tests
+- Optional gateway-level WAN monitoring
+- Multi-layer network resilience correlation
+- Additional deployment and recovery validation
+- Native HAOS runtime validation
+
+Gateway monitoring and multi-layer correlation
+are future ideas, not implemented features.
 
 ## Credits
 
@@ -236,16 +266,33 @@ The final uninterrupted cycle confirmed the
 180-second anti-flapping policy, with automatic
 failback after 184 seconds on the backup WAN.
 
-### Known upstream limitations
+### Upstream fixes and remaining limitations
 
-- Intermittent duplicate DHCP default routes may
-  temporarily affect effective routing.
-- SQLite event reasons may be generic.
-- Actual switch duration may be unavailable.
+The original v0.15.0 validation identified several
+upstream limitations. Subsequent reports and
+maintainer fixes improved these behaviors.
+
+| Issue | Upstream fix | Validation |
+| --- | --- | --- |
+| [#5: Prometheus export](https://github.com/fidpa/linux-dual-wan-failover/issues/5) | v0.15.2 | Export and E2E scoring confirmed |
+| [#6: Incorrect DHCP routes](https://github.com/fidpa/linux-dual-wan-failover/issues/6) | v0.15.3 | Not reproduced in simulated regression |
+| [#7: Switch duration](https://github.com/fidpa/linux-dual-wan-failover/issues/7) | v0.15.3 | Both switch directions confirmed |
+
+Remaining considerations:
+
+- Transient same-metric duplicate routes were
+  observed during switching and removed by
+  route-guardian.
+- An explicit DHCP lease renewal was not forced
+  during the v0.15.3 regression test.
+- Historical events recorded before v0.15.3 may
+  still contain missing durations and generic reasons.
+- Events outside the upstream state freshness window
+  may still have missing duration measurements.
 - The transient event identifier resets on reboot.
-- Optional Prometheus exports may report errors.
-- Stability window handling during critical packet
-  loss requires further upstream investigation.
+- Critical packet loss stability-window edge cases
+  require separate targeted validation.
+- Native HAOS runtime validation remains pending.
 
 Unavailable measurements are exposed as unknown
 rather than fabricated values.
@@ -256,3 +303,171 @@ not modify routing or control failover decisions.
 Hardware validation covers the external Linux
 agent with Home Assistant Container. Native HAOS
 runtime validation remains separate.
+
+<!-- hardware-validation-v0153-20261128 -->
+
+## v0.15.3 regression and end-to-end validation
+
+Validated on November 28, 2026.
+
+### Environment
+
+- Raspberry Pi 5
+- Debian 13 ARM64
+- Infrastructure HA Monitor v1.1.0
+- linux-dual-wan-failover v0.15.3
+- Upstream release commit bb5344a
+- NetworkManager
+- Primary interface eth0
+- Backup interface wlan0 via iPhone hotspot
+- Home Assistant Container
+- MQTT Discovery
+- SQLite snapshot exporter
+
+### Test method
+
+A temporary nftables ruleset blocked external
+traffic over the primary interface for 120 seconds.
+
+The physical Ethernet link, local IPv4 subnet
+access and DHCP traffic remained available.
+
+An independent systemd safety timer was configured
+to remove the temporary ruleset.
+
+The test did not require a reboot or restart
+of the failover services.
+
+The temporary firewall was removed successfully.
+
+### Observed timeline
+
+All times are CET on November 28, 2026.
+
+| Event | Time |
+| --- | --- |
+| Simulated primary outage | 22:22:42 |
+| Primary degradation detected | 22:22:56 |
+| Automatic failover | 22:23:26 |
+| Same-metric duplicate cleanup | 22:23:58 |
+| Primary connectivity restored | 22:24:42 |
+| Primary stability window started | 22:24:46 |
+| Automatic failback | 22:27:01 |
+| Final duplicate cleanup | 22:27:35 |
+
+The system remained on the backup WAN for
+215 seconds. Primary stability was confirmed
+for 135 seconds before automatic failback.
+
+### Routing regression
+
+During backup operation:
+
+- WLAN retained metric 200.
+- Ethernet DHCP route used metric 500.
+- No incorrect metric-50 route reappeared.
+- Temporary same-metric duplicates were cleaned up.
+
+After failback:
+
+- Ethernet returned to metric 50.
+- WLAN retained metric 200.
+- Stored NetworkManager metric was 50.
+- Effective traffic returned to eth0.
+
+The v0.15.1 physical test observed four incorrect
+route occurrences with a combined route lifetime
+of approximately 15.26 seconds.
+
+The v0.15.3 simulated test observed none.
+
+The two test methods differ. This is positive
+regression evidence, not proof that every physical
+failure or DHCP renewal scenario is resolved.
+
+### Recorded switch events
+
+| Event | Database ID | Duration | Reason |
+| --- | ---: | ---: | --- |
+| Failover | 9 | 226 ms | critical_packet_loss |
+| Failback | 10 | 214 ms | failback |
+
+Both events occurred in the same uninterrupted
+orchestrator process, with zero automatic restarts.
+
+Execution durations measure the upstream routing
+operation, not the entire connectivity outage.
+
+### Prometheus and scoring validation
+
+Both WAN quality and DNS performance textfiles
+continued to be exported.
+
+The orchestrator logged an E2E penalty of 25
+points for the degraded primary WAN, confirming
+that wan_quality.prom was consumed by its scoring.
+
+The failback duration was exported as:
+
+    failover_actual_duration_milliseconds{event_type="failback",from="wlan0",to="eth0"} 214
+
+### Home Assistant end-to-end validation
+
+The existing Infrastructure HA Monitor v1.1.0
+successfully read the updated SQLite data without
+requiring code changes.
+
+| Measurement | Observed value |
+| --- | --- |
+| Active interface | eth0 |
+| WAN role | primary |
+| Database status | online |
+| Last switch duration | 214 ms |
+| Recorded failovers | 5 |
+| Recorded failbacks | 5 |
+| Registered entities | 53 |
+| Populated states | 51 |
+| Unknown states | 2 |
+| Unavailable states | 0 |
+| Snapshot age | 17.9 s |
+| Live metrics age | 7.5 s |
+| Summary rows | 337 |
+| WAN quality rows | 509 |
+| DNS rows | 439 |
+
+The two unknown states were ISP-specific DNS
+resolver measurements.
+
+The last switch duration was exposed through:
+
+    sensor.ha_pi_network_resilience_history_last_switch_duration
+
+### Validated data flow
+
+    linux-dual-wan-failover
+             |
+       SQLite collector
+             |
+     Atomic SQLite snapshot
+             |
+    Infrastructure HA Monitor
+             |
+        MQTT broker
+             |
+       Home Assistant
+
+All four upstream services and both downstream
+monitoring components remained active.
+
+No failed systemd units were reported.
+
+### Upstream references
+
+- [v0.15.2 release](https://github.com/fidpa/linux-dual-wan-failover/releases/tag/v0.15.2)
+- [v0.15.3 release](https://github.com/fidpa/linux-dual-wan-failover/releases/tag/v0.15.3)
+- [Prometheus regression report](https://github.com/fidpa/linux-dual-wan-failover/issues/5)
+- [DHCP routing regression report](https://github.com/fidpa/linux-dual-wan-failover/issues/6)
+- [Switch duration regression report](https://github.com/fidpa/linux-dual-wan-failover/issues/7)
+
+Thanks to fidpa for investigating the upstream
+reports and implementing the corrections.
