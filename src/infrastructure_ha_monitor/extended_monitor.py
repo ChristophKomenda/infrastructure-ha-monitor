@@ -55,6 +55,7 @@ class ExtendedMonitor:
                         "state_dir", str(DEFAULT_STATE_DIR)
                     ),
                     history.get("max_age", 180),
+                    history.get("max_snapshot_age"),
                 ),
                 30,
                 NETWORK_HISTORY_FIELDS,

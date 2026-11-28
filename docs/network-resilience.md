@@ -158,3 +158,45 @@ history, not guaranteed lifetime event totals.
 An empty WAN-quality table does not mean zero latency.
 Database accessibility depends on local filesystem
 and SQLite permissions.
+
+## Secure SQLite Snapshot Exporter
+
+For installations where the monitoring user cannot
+open the upstream WAL database, use the optional
+snapshot exporter.
+
+Components:
+
+- scripts/export_failover_snapshot.py
+- systemd/infrastructure-ha-network-export.service
+- systemd/infrastructure-ha-network-export.timer
+
+The exporter runs under the existing failover
+collector account, creates a consistent SQLite
+backup and atomically replaces the monitoring copy.
+
+Snapshot location:
+
+    /var/lib/infrastructure-ha-network/failover-events.db
+
+Recommended configuration:
+
+    "network_resilience_history": {
+        "enabled": true,
+        "database": "/var/lib/infrastructure-ha-network/failover-events.db",
+        "max_age": 180,
+        "max_snapshot_age": 120
+    }
+
+The timer refreshes the snapshot periodically.
+
+If the snapshot becomes stale, historical metrics
+are cleared and the database status indicates
+stale_snapshot.
+
+The monitoring agent requires no write permission
+to the original database or exported snapshot.
+
+The supplied exporter is intended for trusted local
+Linux installations. Its snapshots are locally
+readable; review permissions for multi-user hosts.

@@ -30,8 +30,9 @@
   },
   "network_resilience_history": {
     "enabled": false,
-    "database": "/var/lib/linux-dual-wan-failover/failover-metrics-collector/failover-events.db",
+    "database": "/var/lib/infrastructure-ha-network/failover-events.db",
     "state_dir": "/run/linux-dual-wan-failover/wan-state",
-    "max_age": 180
+    "max_age": 180,
+    "max_snapshot_age": 120
   }
 }

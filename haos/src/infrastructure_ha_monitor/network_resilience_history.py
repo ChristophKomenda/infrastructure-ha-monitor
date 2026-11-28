@@ -20,6 +20,7 @@ DEFAULT_STATE_DIR = (
 
 FIELDS = {
     "database_status": None,
+    "snapshot_age": "s",
     "summary_samples": None,
     "quality_samples": None,
     "dns_samples": None,
@@ -144,6 +145,7 @@ def collect_network_history(
     database=DEFAULT_DATABASE,
     state_dir=DEFAULT_STATE_DIR,
     max_age=180,
+    max_snapshot_age=None,
 ):
     result = dict.fromkeys(FIELDS)
     result["database_status"] = "unavailable"
@@ -152,6 +154,32 @@ def collect_network_history(
 
     if not path.is_file():
         return result
+
+    if max_snapshot_age is not None:
+        try:
+            age = (
+                datetime.now(timezone.utc).timestamp()
+                - path.stat().st_mtime
+            )
+
+            if age < -5:
+                result["database_status"] = (
+                    "invalid_snapshot_timestamp"
+                )
+                return result
+
+            result["snapshot_age"] = round(
+                max(0, age), 1
+            )
+
+            if age > max_snapshot_age:
+                result["database_status"] = (
+                    "stale_snapshot"
+                )
+                return result
+
+        except OSError:
+            return result
 
     interfaces = read_interfaces(
         state_dir, max_age
