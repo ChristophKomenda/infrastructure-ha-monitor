@@ -5,6 +5,20 @@ import time
 
 from dynamic_edges import DynamicEdges
 
+from network_resilience_history import (
+    DEFAULT_DATABASE,
+    FIELDS as NETWORK_HISTORY_FIELDS,
+    collect_network_history,
+)
+
+
+from network_resilience import (
+    DEFAULT_STATE_DIR,
+    FIELDS as NETWORK_RESILIENCE_FIELDS,
+    collect_network_resilience,
+)
+
+
 from extended import (
     host_metrics,
     filesystem_metrics,
@@ -25,6 +39,46 @@ class ExtendedMonitor:
 
 
     def tasks(self):
+        history = self.config.get(
+            "network_resilience_history", {}
+        )
+
+        if history.get("enabled", False):
+            yield (
+                "Network Resilience History",
+                collect_network_history,
+                (
+                    history.get(
+                        "database", DEFAULT_DATABASE
+                    ),
+                    history.get(
+                        "state_dir", str(DEFAULT_STATE_DIR)
+                    ),
+                    history.get("max_age", 180),
+                    history.get("max_snapshot_age"),
+                ),
+                30,
+                NETWORK_HISTORY_FIELDS,
+            )
+
+        resilience = self.config.get(
+            "network_resilience", {}
+        )
+
+        if resilience.get("enabled", False):
+            yield (
+                "Network Resilience",
+                collect_network_resilience,
+                (
+                    resilience.get(
+                        "state_dir", str(DEFAULT_STATE_DIR)
+                    ),
+                    resilience.get("max_age", 120),
+                ),
+                10,
+                NETWORK_RESILIENCE_FIELDS,
+            )
+
         if self.config.get("dynamic_edges", True):
             yield (
                 "Dynamic Cloudflare Edges",

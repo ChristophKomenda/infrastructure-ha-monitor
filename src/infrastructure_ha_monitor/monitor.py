@@ -213,7 +213,7 @@ def discovery(
             "identifiers": [f"{NODE}_{slug(device)}"],
             "name": device_name(device),
             "manufacturer": "Infrastructure HA Monitor",
-            "sw_version": "1.0.0",
+            "sw_version": "1.1.0",
         },
     }
 
@@ -299,7 +299,7 @@ def register_entities():
                 ],
                 "name": device_name("Infrastructure"),
                 "manufacturer": "Infrastructure HA Monitor",
-                "sw_version": "1.0.0",
+                "sw_version": "1.1.0",
             },
         }),
     )

@@ -130,7 +130,7 @@ def register_entities():
                 ],
                 "name": "Infrastructure Correlation",
                 "manufacturer": "Infrastructure HA Monitor",
-                "sw_version": "1.0.0",
+                "sw_version": "1.1.0",
             },
         }
 

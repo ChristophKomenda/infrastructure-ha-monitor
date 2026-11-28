@@ -199,3 +199,27 @@ This project collects infrastructure measurements on Linux hosts and publishes t
 Monitoring agents collect independent measurements. The correlation engine compares fresh snapshots from configured hosts to help classify symptoms. It does not guarantee identification of the root cause.
 
 <!-- github-seo:end -->
+
+
+## Network Resilience
+
+Optional read-only monitoring for
+[linux-dual-wan-failover](https://github.com/fidpa/linux-dual-wan-failover).
+
+Expose active WAN, connection scores, failure counters,
+snapshot freshness and failover correlation IDs through
+the existing Home Assistant MQTT discovery architecture.
+
+Features:
+
+- Primary and backup WAN monitoring
+- Dynamic active interface detection
+- Connection quality scores
+- Failure and recovery counters
+- Snapshot freshness validation
+- Failover event correlation
+- Read-only operation
+- Optional configuration
+- No additional MQTT infrastructure
+
+See [Network Resilience documentation](docs/network-resilience.md).
