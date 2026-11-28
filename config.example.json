@@ -7,7 +7,9 @@
   "docker_network": "proxy",
   "tunnels": [],
   "websites": [],
-  "mounts": ["/"],
+  "mounts": [
+    "/"
+  ],
   "dynamic_edges": true,
   "dynamic_edge_limit": 8,
   "correlation_nodes": [
@@ -20,5 +22,10 @@
     "username": "infrastructure_monitor",
     "password": "CHANGE_ME",
     "tls": false
+  },
+  "network_resilience": {
+    "enabled": false,
+    "state_dir": "/run/linux-dual-wan-failover/wan-state",
+    "max_age": 120
   }
 }

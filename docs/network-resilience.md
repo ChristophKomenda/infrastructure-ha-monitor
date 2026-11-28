@@ -1,0 +1,119 @@
+# Network Resilience
+
+Optional read-only monitoring for
+linux-dual-wan-failover v0.15.0.
+
+Upstream:
+https://github.com/fidpa/linux-dual-wan-failover
+
+## Architecture
+
+Linux Dual WAN Failover remains responsible for
+routing decisions and network recovery.
+
+Infrastructure HA Monitor reads shared WAN state
+and publishes diagnostics using MQTT Discovery.
+
+No routing commands are executed.
+No upstream state files are modified.
+
+## Configuration
+
+Add the following section to config.json:
+
+    "network_resilience": {
+        "enabled": true,
+        "state_dir": "/run/linux-dual-wan-failover/wan-state",
+        "max_age": 120
+    }
+
+The monitoring agent requires read access to the
+shared WAN state directory and its files.
+
+The module is disabled by default.
+
+## Data sources
+
+- connection_metrics
+- active_wan
+- last_failover_id
+
+Default directory:
+
+    /run/linux-dual-wan-failover/wan-state
+
+## Diagnostics
+
+| Sensor | Description |
+| --- | --- |
+| Status | Snapshot validity |
+| Active Interface | Active WAN interface |
+| WAN Role | Primary or backup |
+| Primary Interface | Primary WAN |
+| Backup Interface | Backup WAN |
+| Primary Score | Connection score |
+| Backup Score | Connection score |
+| Primary Failures | Failure counter |
+| Backup Failures | Failure counter |
+| Primary Recoveries | Recovery counter |
+| Backup Recoveries | Recovery counter |
+| Metrics Age | Snapshot age in seconds |
+| Last Failover ID | Event correlation ID |
+
+## Status values
+
+- online
+- unavailable
+- stale
+- invalid
+- invalid_timestamp
+- permission_denied
+- unknown_wan
+
+Connection scores are not measured availability.
+
+Failure counters are not lifetime failover counts.
+
+The online status describes snapshot validity,
+not confirmed internet connectivity.
+
+A missing or stale snapshot is reported explicitly.
+
+## Platform support
+
+Linux host agents with access to the shared state
+directory are the initial target.
+
+For HAOS, use an external Linux monitoring agent
+publishing to the existing MQTT broker.
+
+## Security
+
+The module operates in read-only mode.
+
+It does not:
+
+- Modify routing tables.
+- Change NetworkManager profiles.
+- Restart system services.
+- Modify upstream state files.
+- Require root privileges for collection.
+
+File access permissions must be configured
+appropriately by the administrator.
+
+## Planned extensions
+
+- Read-only SQLite historical metrics
+- WAN latency and packet loss
+- Failover event history
+- Home Assistant dashboard examples
+- Physical failover and failback validation
+- HAOS packaging validation
+
+## Credits
+
+Linux Dual WAN Failover is maintained by fidpa.
+
+This integration builds on the upstream project's
+shared WAN state architecture.
