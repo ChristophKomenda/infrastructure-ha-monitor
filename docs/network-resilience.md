@@ -200,3 +200,59 @@ to the original database or exported snapshot.
 The supplied exporter is intended for trusted local
 Linux installations. Its snapshots are locally
 readable; review permissions for multi-user hosts.
+
+
+<!-- hardware-validation-20261128 -->
+
+## Real-world hardware validation
+
+Validated on November 28, 2026.
+
+### Environment
+
+- Raspberry Pi 5
+- Debian 13 ARM64
+- Home Assistant Container
+- MQTT discovery
+- linux-dual-wan-failover v0.15.0
+- Ethernet via powerline as primary WAN
+- iPhone hotspot as backup WAN
+
+### Results
+
+- 53 Network Resilience entities registered
+- 112 automated tests passed
+- Python 3.11, 3.12 and 3.13 CI passed
+- Two physical failover events
+- Two automatic failback events
+- Complete uninterrupted failover/failback cycle
+- Successful full Raspberry Pi reboot
+- Persistent SQLite event history
+- Automatic MQTT reconnection
+- Automatic SQLite snapshot exports
+- Zero failed systemd units
+
+The final uninterrupted cycle confirmed the
+180-second anti-flapping policy, with automatic
+failback after 184 seconds on the backup WAN.
+
+### Known upstream limitations
+
+- Intermittent duplicate DHCP default routes may
+  temporarily affect effective routing.
+- SQLite event reasons may be generic.
+- Actual switch duration may be unavailable.
+- The transient event identifier resets on reboot.
+- Optional Prometheus exports may report errors.
+- Stability window handling during critical packet
+  loss requires further upstream investigation.
+
+Unavailable measurements are exposed as unknown
+rather than fabricated values.
+
+The monitoring extension is read-only and does
+not modify routing or control failover decisions.
+
+Hardware validation covers the external Linux
+agent with Home Assistant Container. Native HAOS
+runtime validation remains separate.
