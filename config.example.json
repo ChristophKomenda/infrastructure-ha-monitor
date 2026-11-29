@@ -35,5 +35,9 @@
     "max_age": 180,
     "max_snapshot_age": 120
   },
-  "sensor_detail_level": "advanced"
+  "sensor_detail_level": "advanced",
+  "hardware_health": {
+    "enabled": false,
+    "provider": "linux"
+  }
 }

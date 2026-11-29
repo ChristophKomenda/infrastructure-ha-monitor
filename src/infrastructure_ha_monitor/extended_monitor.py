@@ -4,6 +4,7 @@ import concurrent.futures
 import time
 
 from dynamic_edges import DynamicEdges
+from hardware_health import FIELDS as HARDWARE_HEALTH_FIELDS, collect_hardware_health
 
 from network_resilience_history import (
     DEFAULT_DATABASE,
@@ -39,6 +40,13 @@ class ExtendedMonitor:
 
 
     def tasks(self):
+        hardware = self.config.get("hardware_health", {})
+        if hardware.get("enabled", False):
+            yield (
+                "Hardware Health", collect_hardware_health,
+                (hardware,), 30, HARDWARE_HEALTH_FIELDS,
+            )
+
         history = self.config.get(
             "network_resilience_history", {}
         )

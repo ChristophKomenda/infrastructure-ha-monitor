@@ -49,6 +49,9 @@ def sensor_level(device, key, component="sensor"):
     ):
         return "advanced"
 
+    if device == "Hardware Health":
+        return "basic" if key in {"collection_ok", "hardware_warning"} else "advanced"
+
     if key.startswith(("raw_", "historical_")):
         return "advanced"
 
@@ -132,6 +135,7 @@ def apply_layout(payload, node, node_name,
     if required == "advanced" or device in {
         "System Diagnostics",
         "Host Diagnostics",
+        "Hardware Health",
         "Network Resilience History",
     }:
         payload["entity_category"] = "diagnostic"

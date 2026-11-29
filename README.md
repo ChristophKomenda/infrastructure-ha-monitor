@@ -278,3 +278,8 @@ advanced sensor detail levels.
 
 See [MQTT device hierarchy](docs/mqtt-device-hierarchy.md)
 for configuration and migration notes.
+
+## Optional hardware health providers
+
+Generic Linux and optional Pironman diagnostics supply normalized resource-pressure
+and hardware evidence to incident correlation. See [setup and limitations](docs/hardware-health.md).
