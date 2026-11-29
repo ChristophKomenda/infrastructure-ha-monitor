@@ -12,6 +12,7 @@ import paho.mqtt.client as mqtt
 
 from incidents import IncidentTracker
 from extended_monitor import ExtendedMonitor
+from discovery_layout import apply_layout, validate_level
 from mqtt_security import configure_tls
 from diagnostics import discover_edges
 
@@ -30,6 +31,10 @@ from diagnostics import (
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = json.loads((ROOT / "config.json").read_text())
+
+SENSOR_DETAIL_LEVEL = validate_level(
+    CONFIG.get("sensor_detail_level", "advanced")
+)
 
 EXTENDED = ExtendedMonitor(CONFIG)
 
@@ -228,6 +233,16 @@ def discovery(
         payload["payload_on"] = "ON"
         payload["payload_off"] = "OFF"
 
+    apply_layout(
+        payload,
+        NODE,
+        NODE_NAME,
+        device,
+        key,
+        component,
+        SENSOR_DETAIL_LEVEL,
+    )
+
     publish(
         f"homeassistant/{component}/{uid}/config",
         json.dumps(payload),
@@ -235,6 +250,7 @@ def discovery(
 
 
 def register_entities():
+    discovery("Infrastructure", "status", "Status")
     EXTENDED.register(discovery)
 
     for name in CONFIG["tunnels"]:
@@ -250,7 +266,6 @@ def register_entities():
     for name in CONFIG["tunnels"]:
         discovery(name, "health", "Health")
 
-    discovery("Infrastructure", "status", "Status")
     discovery("Infrastructure", "incident", "Incident")
     discovery("Infrastructure", "raw_status", "Raw Status")
     discovery("Infrastructure", "raw_incident", "Raw Incident")
