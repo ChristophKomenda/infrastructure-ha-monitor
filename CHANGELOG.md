@@ -1,5 +1,49 @@
 # Changelog
 
+## [1.3.0] - 2026-11-29
+
+### Added
+
+- Optional vendor-independent hardware health providers.
+- Generic Linux provider using procfs.
+- Optional Pironman provider using python-pironman 0.2.0.
+- CPU, memory and I/O pressure monitoring.
+- Normalized swap utilization.
+- Current firmware warning diagnostics.
+- Hardware health MQTT device grouping.
+- Supplemental cross-host resource incident correlation.
+- Eleven additional regression tests.
+
+### Compatibility
+
+- New providers disabled by default.
+- No new mandatory dependencies.
+- Existing node and entity identifiers preserved.
+- Compatible with original and extended Pironman APIs.
+- Unsupported measurements remain unknown.
+- Existing network and application diagnoses retain precedence.
+- HAOS source package synchronized.
+
+### Validation
+
+- 132 automated regression tests passed.
+- Generic Linux live collection passed.
+- Two physical Pironman devices validated.
+- 14 MQTT discovery payloads validated.
+- 14 MQTT state messages validated.
+- Simulated resource and firmware incidents passed.
+- Incident confirmation and recovery passed.
+
+### Known limitations
+
+- Hardware health providers remain experimental.
+- Production Home Assistant entity validation is pending.
+- Long-term production correlation validation is pending.
+- PSI thresholds are initial diagnostic heuristics.
+- Persistent vendor device identity is pending upstream agreement.
+- The separate HAOS app version remains unchanged.
+
+
 ## [1.2.0] - 2026-11-29
 
 ### Added
