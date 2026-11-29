@@ -2,6 +2,7 @@
 
 import time
 import math
+from hardware_health import warning as hardware_warning
 
 
 NODES = ("webserver_pi", "homeassistant_pi")
@@ -261,6 +262,17 @@ def correlate(
             "degraded",
             "tunnel_redundancy_reduced",
             ", ".join(degraded),
+        )
+
+    # Existing network and application diagnoses take precedence.
+    evidence = [
+        f"{node}: {', '.join(warnings)}"
+        for node, data in zip(nodes, (p, s))
+        if (warnings := hardware_warning(data.get("hardware_health")))
+    ]
+    if evidence:
+        return result(
+            "degraded", "possible_host_resource_issue", "; ".join(evidence),
         )
 
     if (
