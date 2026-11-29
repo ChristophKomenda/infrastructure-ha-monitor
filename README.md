@@ -268,3 +268,13 @@ validated by this project and is not guaranteed
 for future upstream versions.
 
 See [Network Resilience documentation](docs/network-resilience.md).
+
+### MQTT device hierarchy and sensor detail levels
+
+Related infrastructure entities are grouped by their
+monitoring target and linked to the node's Infrastructure
+device. Monitoring agents support basic, standard and
+advanced sensor detail levels.
+
+See [MQTT device hierarchy](docs/mqtt-device-hierarchy.md)
+for configuration and migration notes.

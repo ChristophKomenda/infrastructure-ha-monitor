@@ -34,5 +34,6 @@
     "state_dir": "/run/linux-dual-wan-failover/wan-state",
     "max_age": 180,
     "max_snapshot_age": 120
-  }
+  },
+  "sensor_detail_level": "advanced"
 }
