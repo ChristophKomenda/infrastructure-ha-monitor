@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Monitoring-Agent konfigurieren",
+        "description": "Verbinde einen bestehenden Infrastructure HA Monitor Agent über seine MQTT-Snapshot-Entität.",
+        "data": {
+          "node_id": "Agent-Node-ID",
+          "max_age": "Maximales Snapshot-Alter (Sekunden)"
+        }
+      }
+    },
+    "error": {
+      "invalid_node_id": "Gib eine gültige Agent-Node-ID ein."
+    },
+    "abort": {
+      "already_configured": "Dieser Agent ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "agent_watchdog": {
+        "name": "Agent-Verbindungsüberwachung"
+      }
+    }
+  }
+}

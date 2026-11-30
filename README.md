@@ -283,3 +283,17 @@ for configuration and migration notes.
 
 Generic Linux and optional Pironman diagnostics supply normalized resource-pressure
 and hardware evidence to incident correlation. See [setup and limitations](docs/hardware-health.md).
+
+## Optional HACS companion integration
+
+An experimental native Home Assistant companion is
+available for existing Infrastructure HA Monitor agents.
+
+The companion adds UI-based configuration, agent snapshot
+freshness monitoring and safe diagnostics without duplicating
+existing MQTT Discovery measurements.
+
+See the [HACS companion guide](docs/HACS-COMPANION.md).
+
+The standalone Linux agents remain required.
+Runtime validation is pending.
