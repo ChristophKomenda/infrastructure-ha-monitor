@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure monitoring agent",
+        "description": "Connect an existing Infrastructure HA Monitor agent through its MQTT snapshot entity.",
+        "data": {
+          "node_id": "Agent node ID",
+          "max_age": "Maximum snapshot age (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_node_id": "Enter a valid agent node ID."
+    },
+    "abort": {
+      "already_configured": "This agent is already configured."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "agent_watchdog": {
+        "name": "Agent watchdog"
+      }
+    }
+  }
+}
