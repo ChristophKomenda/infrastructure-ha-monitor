@@ -471,3 +471,23 @@ No failed systemd units were reported.
 
 Thanks to fidpa for investigating the upstream
 reports and implementing the corrections.
+
+## Official WAN REST API
+
+External Linux agents can opt into the documented local API:
+
+    {
+      "network_resilience": {
+        "enabled": true,
+        "provider": "official",
+        "max_age": 120
+      }
+    }
+
+The Web-UI must run on the same host at 127.0.0.1:8091.
+The collector uses GET requests only. Proxies and redirects
+are disabled. Existing sensor field names are preserved.
+The legacy provider remains the default.
+
+Unknown scores and counters remain unknown.
+There is no automatic fallback to private runtime files.

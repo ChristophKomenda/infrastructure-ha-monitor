@@ -3,6 +3,7 @@
 import concurrent.futures
 import time
 
+from official_wan import collect_official_wan
 from dynamic_edges import DynamicEdges
 from hardware_health import FIELDS as HARDWARE_HEALTH_FIELDS, collect_hardware_health
 
@@ -73,7 +74,18 @@ class ExtendedMonitor:
             "network_resilience", {}
         )
 
-        if resilience.get("enabled", False):
+        if (
+            resilience.get("enabled", False)
+            and resilience.get("provider") == "official"
+        ):
+            yield (
+                "Network Resilience",
+                collect_official_wan,
+                (resilience.get("max_age", 120),),
+                10,
+                NETWORK_RESILIENCE_FIELDS,
+            )
+        elif resilience.get("enabled", False):
             yield (
                 "Network Resilience",
                 collect_network_resilience,
