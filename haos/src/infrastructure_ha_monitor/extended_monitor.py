@@ -4,6 +4,11 @@ import concurrent.futures
 import time
 
 from official_wan import collect_official_wan
+from wan_history_api import (
+    FIELDS as WAN_HISTORY_API_FIELDS,
+    collect_wan_history_api,
+)
+
 from wan_prometheus import (
     FIELDS as WAN_PROMETHEUS_FIELDS,
     DEFAULT_DIRECTORY as WAN_PROMETHEUS_DIRECTORY,
@@ -119,6 +124,19 @@ class ExtendedMonitor:
                 ),
                 30,
                 WAN_PROMETHEUS_FIELDS,
+            )
+
+        official_history = self.config.get(
+            "wan_history_api", {}
+        )
+
+        if official_history.get("enabled", False):
+            yield (
+                "WAN History",
+                collect_wan_history_api,
+                (),
+                60,
+                WAN_HISTORY_API_FIELDS,
             )
 
         if self.config.get("dynamic_edges", True):
