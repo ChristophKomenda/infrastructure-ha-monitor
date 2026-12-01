@@ -514,3 +514,23 @@ outage. Intended for external Linux agents.
 Upstream reference:
 
 https://github.com/fidpa/linux-dual-wan-failover/blob/main/docs/reference/metrics.md
+
+## Official history API and SLA
+
+Optional configuration:
+
+    {
+      "wan_history_api": {
+        "enabled": true
+      }
+    }
+
+Statistics cover the returned 30-day history, limited to
+5000 events. The window limit indicator identifies
+potential truncation.
+
+The route-change SLA is 5000 milliseconds.
+Exactly 5000 passes; 5001 violates the SLA.
+Unknown durations are excluded from compliance calculations.
+
+Route-change execution time is not total outage duration.

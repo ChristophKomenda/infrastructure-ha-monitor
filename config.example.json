@@ -45,5 +45,8 @@
     "enabled": false,
     "directory": "/var/lib/node_exporter/textfile_collector",
     "max_age": 180
+  },
+  "wan_history_api": {
+    "enabled": false
   }
 }
