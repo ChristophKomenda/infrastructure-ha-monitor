@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.4.0-beta.2] - 2026-12-01
+
+### Added
+
+- Optional official local WAN REST API provider.
+- WAN and DNS Prometheus quality metrics.
+- Primary and backup interface mapping.
+- Bounded 30-day failover history.
+- Millisecond-accurate route-change SLA statistics.
+- Independent provider health and freshness monitoring.
+- 44 new WAN regression test methods.
+
+### Compatibility
+
+- Legacy live provider remains the default.
+- Existing live sensor fields are retained.
+- New quality and history collectors are opt-in.
+- Unknown measurements remain unknown.
+- Official providers target external Linux agents.
+- HAOS application version remains unchanged.
+
+### Beta limitations
+
+- Production MQTT validation remains pending.
+- Live Home Assistant entity validation remains pending.
+- Route-change duration is not total outage duration.
+
 ## [1.3.0] - 2026-11-29
 
 ### Added
@@ -85,5 +112,3 @@
 - Diagnostic category presentation requires further validation.
 - Existing entity enablement is not automatically changed.
 - Final primary-agent registry layout requires verification.
-
-
