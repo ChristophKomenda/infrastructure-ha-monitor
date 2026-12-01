@@ -4,6 +4,11 @@ import concurrent.futures
 import time
 
 from official_wan import collect_official_wan
+from wan_provider_health import (
+    FIELDS as WAN_PROVIDER_HEALTH_FIELDS,
+    collect_wan_provider_health,
+)
+
 from wan_history_api import (
     FIELDS as WAN_HISTORY_API_FIELDS,
     collect_wan_history_api,
@@ -137,6 +142,28 @@ class ExtendedMonitor:
                 (),
                 60,
                 WAN_HISTORY_API_FIELDS,
+            )
+
+        official_enabled = (
+            (
+                resilience.get("enabled", False)
+                and resilience.get("provider") == "official"
+            )
+            or self.config.get(
+                "wan_prometheus", {}
+            ).get("enabled", False)
+            or self.config.get(
+                "wan_history_api", {}
+            ).get("enabled", False)
+        )
+
+        if official_enabled:
+            yield (
+                "WAN Provider Health",
+                collect_wan_provider_health,
+                (),
+                30,
+                WAN_PROVIDER_HEALTH_FIELDS,
             )
 
         if self.config.get("dynamic_edges", True):

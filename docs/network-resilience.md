@@ -534,3 +534,14 @@ Exactly 5000 passes; 5001 violates the SLA.
 Unknown durations are excluded from compliance calculations.
 
 Route-change execution time is not total outage duration.
+
+## Provider reliability
+
+The official provider health device reports API status,
+freshness and source ages separately from WAN connectivity.
+
+Old or future API timestamps are rejected when supplied.
+Incomplete HTTP responses degrade to unavailable.
+
+Legacy provider defaults and live sensor fields are retained.
+An API outage does not prove an internet outage.
