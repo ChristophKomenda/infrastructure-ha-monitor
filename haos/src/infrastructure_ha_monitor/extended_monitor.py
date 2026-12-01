@@ -4,6 +4,12 @@ import concurrent.futures
 import time
 
 from official_wan import collect_official_wan
+from wan_prometheus import (
+    FIELDS as WAN_PROMETHEUS_FIELDS,
+    DEFAULT_DIRECTORY as WAN_PROMETHEUS_DIRECTORY,
+    collect_wan_prometheus,
+)
+
 from dynamic_edges import DynamicEdges
 from hardware_health import FIELDS as HARDWARE_HEALTH_FIELDS, collect_hardware_health
 
@@ -97,6 +103,22 @@ class ExtendedMonitor:
                 ),
                 10,
                 NETWORK_RESILIENCE_FIELDS,
+            )
+
+        prometheus = self.config.get("wan_prometheus", {})
+
+        if prometheus.get("enabled", False):
+            yield (
+                "WAN Quality",
+                collect_wan_prometheus,
+                (
+                    prometheus.get(
+                        "directory", WAN_PROMETHEUS_DIRECTORY
+                    ),
+                    prometheus.get("max_age", 180),
+                ),
+                30,
+                WAN_PROMETHEUS_FIELDS,
             )
 
         if self.config.get("dynamic_edges", True):
