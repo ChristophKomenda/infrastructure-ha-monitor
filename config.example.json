@@ -26,7 +26,8 @@
   "network_resilience": {
     "enabled": false,
     "state_dir": "/run/linux-dual-wan-failover/wan-state",
-    "max_age": 120
+    "max_age": 120,
+    "provider": "legacy"
   },
   "network_resilience_history": {
     "enabled": false,
