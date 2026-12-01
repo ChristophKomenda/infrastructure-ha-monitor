@@ -1,6 +1,7 @@
 """Documented failover history API and route-change SLA."""
 
 import math
+import http.client
 from datetime import datetime
 
 from official_wan import get_json
@@ -49,7 +50,7 @@ def collect_wan_history_api():
         payload = get_json(
             "/api/history?days=30&limit=5000"
         )
-    except (OSError, ValueError):
+    except (OSError, ValueError, http.client.HTTPException):
         return result
 
     try:

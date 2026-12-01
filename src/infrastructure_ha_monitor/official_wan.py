@@ -1,6 +1,8 @@
 """Read-only local WAN REST API adapter."""
 
 import json
+import time
+import http.client
 import urllib.request
 
 from network_resilience import FIELDS, number, counter
@@ -54,11 +56,25 @@ def collect_official_wan(max_age=120):
 
     try:
         data = get_json("/api/state")
-    except (OSError, ValueError):
+    except (OSError, ValueError, http.client.HTTPException):
         return result
 
     age = number(data.get("state_age_seconds"))
     freshness = data.get("freshness")
+
+    timestamp = number(data.get("timestamp"))
+
+    if timestamp is not None:
+        clock_age = time.time() - timestamp
+
+        if clock_age < -5:
+            result["status"] = "invalid_timestamp"
+            return result
+
+        if clock_age > max_age:
+            result["status"] = "stale"
+            return result
+
 
     result["metrics_age"] = age
 
