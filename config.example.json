@@ -40,5 +40,10 @@
   "hardware_health": {
     "enabled": false,
     "provider": "linux"
+  },
+  "wan_prometheus": {
+    "enabled": false,
+    "directory": "/var/lib/node_exporter/textfile_collector",
+    "max_age": 180
   }
 }

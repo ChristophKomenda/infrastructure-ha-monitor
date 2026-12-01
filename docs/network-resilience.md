@@ -491,3 +491,26 @@ The legacy provider remains the default.
 
 Unknown scores and counters remain unknown.
 There is no automatic fallback to private runtime files.
+
+## Documented Prometheus WAN metrics
+
+Optional configuration:
+
+    {
+      "wan_prometheus": {
+        "enabled": true,
+        "max_age": 180
+      }
+    }
+
+Reads wan_quality.prom and dns_performance.prom.
+Interface roles come from the local REST API.
+Quality scores are distinct from orchestrator scores.
+
+Missing, duplicate, stale and invalid samples remain
+unknown. Missing backup measurements do not prove an
+outage. Intended for external Linux agents.
+
+Upstream reference:
+
+https://github.com/fidpa/linux-dual-wan-failover/blob/main/docs/reference/metrics.md
