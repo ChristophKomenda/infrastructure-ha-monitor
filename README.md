@@ -7,6 +7,18 @@ A lightweight Python monitoring system for Linux servers,
 Raspberry Pi, Docker, Cloudflare Tunnel and self-hosted
 infrastructure, using native MQTT Discovery.
 
+<!-- ux-guided-entry -->
+## Choose your monitoring path
+
+**See whether your server, Docker containers or network are having problems — from Home Assistant.**
+
+- **Home Assistant OS:** [App instructions](#home-assistant-os-app).
+- **Linux or Raspberry Pi:** [Requirements](#requirements) and [installation](#installation).
+- **Multiple hosts:** Review [architecture](#architecture).
+- **Already collecting metrics:** Explore [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc).
+
+**First success:** Verify fresh MQTT discovery entities. Review [limitations](#limitations) before interpreting incident classifications.
+
 ## Features
 
 - Distributed monitoring agents
