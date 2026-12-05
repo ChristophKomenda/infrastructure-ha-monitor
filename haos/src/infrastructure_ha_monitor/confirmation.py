@@ -13,6 +13,11 @@ class Confirmation:
     def update(self, status, diagnosis, pair):
         current = (status, diagnosis)
 
+        if not pair and status != "unknown":
+            status = "unknown"
+            diagnosis = "missing_confirmation_observations"
+            current = (status, diagnosis)
+
         if status == "unknown":
             self.candidate = None
             self.count = 0
@@ -21,9 +26,12 @@ class Confirmation:
 
         fresh = (
             self.last_pair is None
-            or all(
-                new > old
-                for new, old in zip(pair, self.last_pair)
+            or (
+                len(pair) == len(self.last_pair)
+                and all(
+                    new > old
+                    for new, old in zip(pair, self.last_pair)
+                )
             )
         )
 

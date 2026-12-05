@@ -48,5 +48,6 @@
   },
   "wan_history_api": {
     "enabled": false
-  }
+  },
+  "correlation_mode": "legacy"
 }
