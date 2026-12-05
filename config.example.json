@@ -49,5 +49,27 @@
   "wan_history_api": {
     "enabled": false
   },
-  "correlation_mode": "legacy"
+  "correlation_mode": "legacy",
+  "dependency_graph": {
+    "enabled": false,
+    "nodes": [
+      "gateway",
+      "primary-server",
+      "secondary-server"
+    ],
+    "edges": [
+      [
+        "gateway",
+        "primary-server"
+      ],
+      [
+        "gateway",
+        "secondary-server"
+      ]
+    ],
+    "host_bindings": {
+      "primary-server": "primary",
+      "secondary-server": "secondary"
+    }
+  }
 }

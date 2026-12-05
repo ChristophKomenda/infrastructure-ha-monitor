@@ -14,6 +14,11 @@ from confirmation import Confirmation
 from mqtt_security import configure_tls
 from storage import History
 from boot_tracker import BootTracker
+from dependency_runtime import (
+    load_graph,
+    publish_topology,
+)
+
 from correlation_runtime import (
     runtime_config,
     history_path,
@@ -39,6 +44,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG = json.loads((ROOT / "config.json").read_text())
 
 MODE, NODES = runtime_config(CONFIG)
+GRAPH_RUNTIME = load_graph(CONFIG, NODES)
 
 HISTORY = History(
     history_path(ROOT / "data", MODE, NODES)
@@ -387,6 +393,21 @@ try:
                 log.exception(
                     "Optional diagnostic report failed"
                 )
+
+            # Optional read-only topology publication.
+            if GRAPH_RUNTIME is not None:
+                try:
+                    publish_topology(
+                        client,
+                        GRAPH_RUNTIME,
+                        current,
+                        available,
+                        now,
+                    )
+                except Exception:
+                    log.exception(
+                        "Optional topology report failed"
+                    )
 
             diagnosis = (
                 result["status"],
