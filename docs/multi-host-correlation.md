@@ -47,3 +47,46 @@ incident history and database schemas remain unchanged.
 - Configurable logical dependency graph.
 
 No automatic remediation or topology discovery.
+
+## Experimental runtime integration
+
+Linux correlation deployments can explicitly select
+the multi-host engine.
+
+Example config.json fields:
+
+    "correlation_mode": "multi_host",
+    "correlation_nodes": [
+      "primary",
+      "secondary",
+      "third-host"
+    ]
+
+The default correlation_mode remains legacy.
+
+Multi-host mode maintains a separate SQLite history
+for each ordered configured host group.
+
+Existing two-host history is not migrated or deleted.
+
+The first two nodes retain their primary and secondary
+roles for existing compatibility sensors.
+
+Existing correlation MQTT topics and entity IDs
+remain unchanged. Do not run multiple engines using
+the same broker namespace.
+
+The retained correlation snapshot contains an
+additional multi_host object in multi-host mode.
+
+Changing the configured group changes the history
+file. Existing dashboard entities retain their IDs,
+but their statistical scope changes.
+
+Native HAOS configuration remains two-host only.
+Service-level MQTT runtime testing is still pending.
+
+The multi-host foundation does not yet reproduce
+all detailed two-host application diagnostics.
+
+No automatic remediation is performed.

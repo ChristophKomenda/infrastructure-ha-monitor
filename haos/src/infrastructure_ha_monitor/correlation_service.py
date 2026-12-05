@@ -9,13 +9,19 @@ from pathlib import Path
 
 import paho.mqtt.client as mqtt
 
-from correlation import NODES as DEFAULT_NODES, correlate
 import math
-import re
 from confirmation import Confirmation
 from mqtt_security import configure_tls
 from storage import History
 from boot_tracker import BootTracker
+from correlation_runtime import (
+    runtime_config,
+    history_path,
+    evaluate,
+    confirmation_timestamps,
+    snapshot_skew,
+)
+
 from diagnostic_evidence import build_evidence
 from diagnostics_contract import (
     TOPIC as DIAGNOSTICS_TOPIC,
@@ -32,22 +38,11 @@ from snapshot_validation import (
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = json.loads((ROOT / "config.json").read_text())
 
-NODES = tuple(CONFIG.get(
-    "correlation_nodes", DEFAULT_NODES
-))
+MODE, NODES = runtime_config(CONFIG)
 
-if (
-    len(NODES) != 2
-    or len(set(NODES)) != 2
-    or not all(
-        isinstance(node, str)
-        and re.fullmatch(r"[a-zA-Z0-9_-]+", node)
-        for node in NODES
-    )
-):
-    raise ValueError("Invalid correlation_nodes")
-
-HISTORY = History(ROOT / "data" / "infrastructure.sqlite3")
+HISTORY = History(
+    history_path(ROOT / "data", MODE, NODES)
+)
 BOOTS = BootTracker(HISTORY.db)
 TRACKER = Confirmation(confirmations=2)
 STATS_CACHE = {}
@@ -257,9 +252,8 @@ try:
         try:
             now = time.time()
 
-            result = correlate(
-                current, available, now=now,
-                nodes=NODES
+            result = evaluate(
+                MODE, current, available, NODES, now
             )
 
             for node in NODES:
@@ -278,10 +272,9 @@ try:
             raw_status = result["status"]
             raw_diagnosis = result["diagnosis"]
 
-            pair = tuple(
-                float(current[node]["timestamp"])
-                for node in NODES
-            ) if raw_status != "unknown" else ()
+            pair = confirmation_timestamps(
+                result, current, NODES
+            )
 
             status, diagnosis = TRACKER.update(
                 raw_status, raw_diagnosis, pair
@@ -354,9 +347,8 @@ try:
                 if timestamps else None
             )
 
-            result["snapshot_skew"] = (
-                round(abs(timestamps[0] - timestamps[1]), 2)
-                if len(timestamps) == 2 else None
+            result["snapshot_skew"] = snapshot_skew(
+                timestamps
             )
 
             result["diagnostic_evidence"] = build_evidence(
