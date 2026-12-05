@@ -16,6 +16,7 @@ from confirmation import Confirmation
 from mqtt_security import configure_tls
 from storage import History
 from boot_tracker import BootTracker
+from diagnostic_evidence import build_evidence
 from snapshot_validation import (
     decode_snapshot,
     is_newer,
@@ -351,6 +352,14 @@ try:
             result["snapshot_skew"] = (
                 round(abs(timestamps[0] - timestamps[1]), 2)
                 if len(timestamps) == 2 else None
+            )
+
+            result["diagnostic_evidence"] = build_evidence(
+                result,
+                current,
+                available,
+                NODES,
+                now,
             )
 
             client.publish(
