@@ -4,6 +4,7 @@ import re
 import time
 
 from correlation import correlate
+from extended_evidence import collect_evidence
 from snapshot_validation import (
     finite_number,
     validate_snapshot,
@@ -42,6 +43,7 @@ def inspect_host(node, snapshot, availability, now):
         "status": "unknown",
         "reason": "snapshot_missing",
         "symptoms": [],
+        "extended_evidence": [],
     }
 
     if availability != "online":
@@ -62,6 +64,9 @@ def inspect_host(node, snapshot, availability, now):
     report["fresh"] = True
 
     data = snapshot["data"]
+
+    report["extended_evidence"] = collect_evidence(data)
+
     network = data.get("network")
     edges = data.get("cloudflare_edge")
 
@@ -287,5 +292,6 @@ def correlate_many(snapshots, availability, nodes, now=None):
             "Shared symptoms do not establish a shared root cause.",
             "Only configured hosts are evaluated.",
             "Coverage is current host coverage, not historical uptime.",
+            "Extended measurements may be cached and are advisory only.",
         ],
     }
