@@ -52,3 +52,60 @@ implement redundant dependency groups or perform
 automatic remediation.
 
 No shared SDK or additional runtime dependency.
+
+## Optional runtime integration
+
+Linux correlation deployments can explicitly enable
+the dependency graph through config.json.
+
+Example dependency_graph settings:
+
+    {
+      "enabled": true,
+      "nodes": ["gateway", "server", "website"],
+      "edges": [
+        ["gateway", "server"],
+        ["server", "website"]
+      ],
+      "host_bindings": {
+        "server": "primary"
+      }
+    }
+
+Bindings reference explicitly configured monitoring hosts.
+
+Each host can bind to one logical graph node.
+Unbound graph nodes remain unknown.
+
+The graph is disabled by default.
+
+Invalid enabled configuration fails at startup.
+
+## MQTT topology contract
+
+    infrastructure_monitor/correlation/topology/v1
+
+Schema version 1, QoS 1, non-retained.
+
+Reports include logical topology, observed states,
+source timestamps, current observation coverage
+and advisory downstream impact.
+
+Consumers must independently check report timestamps
+and correlation service availability.
+
+The report size is limited to 1 MiB.
+
+Potential dependency impact does not change observed
+host status or existing incident statistics.
+
+The initial runtime supports host snapshots only.
+External providers and service-specific bindings
+remain future work.
+
+No physical topology discovery, automatic remediation
+or new Home Assistant discovery entities.
+
+Native HAOS configuration remains unchanged.
+
+Live broker validation remains pending.
