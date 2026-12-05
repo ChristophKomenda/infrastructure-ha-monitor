@@ -16,6 +16,11 @@ from confirmation import Confirmation
 from mqtt_security import configure_tls
 from storage import History
 from boot_tracker import BootTracker
+from snapshot_validation import (
+    decode_snapshot,
+    is_newer,
+)
+
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -173,25 +178,42 @@ def on_connect(client, userdata, flags, reason, properties):
 
 
 def on_message(client, userdata, message):
-    try:
-        _, node, kind = message.topic.split("/")
-        if node not in NODES:
+    parts = message.topic.split("/")
+
+    if len(parts) != 3:
+        return
+
+    namespace, node, kind = parts
+
+    if namespace != "infrastructure_monitor":
+        return
+
+    if node not in NODES:
+        return
+
+    if kind == "availability":
+        if message.payload not in (b"online", b"offline"):
             return
 
-        payload = message.payload.decode()
-
         with LOCK:
-            if kind == "availability":
-                availability[node] = payload
+            availability[node] = message.payload.decode("ascii")
 
-            elif kind == "snapshot":
-                data = json.loads(payload)
+        return
 
-                if isinstance(data, dict):
-                    snapshots[node] = data
+    if kind != "snapshot":
+        return
 
-    except (ValueError, UnicodeError):
-        log.warning("Invalid MQTT payload")
+    data = decode_snapshot(
+        message.payload, node, time.time()
+    )
+
+    if data is None:
+        log.debug("Rejected invalid or stale snapshot")
+        return
+
+    with LOCK:
+        if is_newer(data, snapshots.get(node)):
+            snapshots[node] = data
 
 
 client.on_connect = on_connect
