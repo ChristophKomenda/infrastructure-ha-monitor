@@ -17,6 +17,11 @@ from mqtt_security import configure_tls
 from storage import History
 from boot_tracker import BootTracker
 from diagnostic_evidence import build_evidence
+from diagnostics_contract import (
+    TOPIC as DIAGNOSTICS_TOPIC,
+    build_report,
+)
+
 from snapshot_validation import (
     decode_snapshot,
     is_newer,
@@ -368,6 +373,28 @@ try:
                 qos=1,
                 retain=True,
             )
+
+            # Dedicated additive diagnostics contract.
+            # Do not retain diagnostic observations.
+            try:
+                diagnostic_report = build_report(
+                    result["diagnostic_evidence"],
+                    now,
+                )
+
+                client.publish(
+                    DIAGNOSTICS_TOPIC,
+                    json.dumps(
+                        diagnostic_report,
+                        allow_nan=False,
+                    ),
+                    qos=1,
+                    retain=False,
+                )
+            except Exception:
+                log.exception(
+                    "Optional diagnostic report failed"
+                )
 
             diagnosis = (
                 result["status"],
