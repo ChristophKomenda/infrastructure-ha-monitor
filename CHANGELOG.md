@@ -1,5 +1,63 @@
 # Changelog
 
+## [1.5.0-rc.1] - 2026-12-05
+
+### Added
+
+- Experimental multi-host correlation and runtime.
+- Configurable logical dependency graphs.
+- Advisory downstream dependency impact analysis.
+- Structured per-source diagnostic evidence.
+- Versioned MQTT diagnostics and topology reports.
+- Supplemental Docker, webservice, tunnel, filesystem,
+  TLS and hardware evidence.
+- Explicit diagnostic confirmation and freshness semantics.
+
+### Reliability and security
+
+- Bounded MQTT snapshot payload validation.
+- Duplicate JSON key and non-finite number rejection.
+- Stale and future observation rejection.
+- Older and duplicate snapshot protection.
+- SQLite test connection lifecycle corrections.
+- Independent test module execution.
+- Separate multi-host group history databases.
+
+### Compatibility
+
+- Legacy two-host mode remains the default.
+- Dependency graph functionality is disabled by default.
+- Existing correlation MQTT discovery identifiers preserved.
+- No new mandatory runtime dependencies.
+- No migration of existing legacy incident history.
+- Native HAOS configuration remains two-host only.
+- Independent HAOS app version remains unchanged.
+
+### Validation
+
+- 459 regression tests passed.
+- 275 additional tests compared with the development baseline.
+- Isolated real MQTT broker validation passed.
+- Two-host legacy and three-host multi-host scenarios passed.
+- Duplicate snapshot confirmation protection passed.
+- Diagnostic degradation and recovery passed.
+- Offline source handling passed.
+- All 27 correlation discovery identities preserved.
+- Graceful service shutdown passed.
+- Separate SQLite databases and integrity checks passed.
+- Local HAOS container build and module smoke test passed.
+
+### Release candidate limitations
+
+- Production MQTT and Home Assistant registry validation pending.
+- Long-term operation and broker reconnection validation pending.
+- Native HAOS installation and upgrade validation pending.
+- Maximum-host-count load testing pending.
+- Cross-project diagnostics compatibility remains experimental.
+- Supplemental measurements have unverified individual freshness.
+- No automatic remediation or physical root-cause confirmation.
+
+
 ## [1.4.0-beta.2] - 2026-12-01
 
 ### Added

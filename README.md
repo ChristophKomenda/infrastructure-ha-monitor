@@ -1,11 +1,40 @@
-# Infrastructure HA Monitor — Docker, Cloudflare and Server Monitoring for Home Assistant
+# Infrastructure HA Monitor — Distributed Intelligence for Home Assistant
 
-Distributed infrastructure monitoring and cross-host
-incident correlation for Home Assistant.
+**Observe. Correlate. Understand.**
 
-A lightweight Python monitoring system for Linux servers,
+Understand your infrastructure beyond individual measurements.
+
+Connect independent monitoring agents, identify shared symptoms
+and explore potential dependencies within Home Assistant.
+
+A lightweight, local-first Python monitoring system for Linux,
 Raspberry Pi, Docker, Cloudflare Tunnel and self-hosted
-infrastructure, using native MQTT Discovery.
+infrastructure using native MQTT Discovery.
+
+- **Observe:** Monitor hosts, Docker containers, webservices
+  and network connectivity.
+- **Correlate:** Compare independent observations and identify
+  shared infrastructure symptoms.
+- **Understand:** Explore structured evidence, potential
+  dependency impact and actionable recommendations.
+
+**Local by design. Evidence before conclusions.**
+
+[![CI](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/ci.yml)
+[![Releases](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-ha-monitor?include_prereleases)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases)
+
+> **Release candidate: v1.5.0-rc.1**
+>
+> Experimental distributed intelligence features are opt-in.
+> Existing two-host correlation remains the default.
+>
+> Validated with 459 regression tests, an isolated real MQTT
+> broker, two-host and three-host synthetic agent scenarios,
+> SQLite integrity checks and a local HAOS container build
+> and module smoke test.
+>
+> Production deployment and native HAOS runtime validation
+> remain pending.
 
 <!-- ux-guided-entry -->
 ## Choose your monitoring path
@@ -23,6 +52,12 @@ infrastructure, using native MQTT Discovery.
 
 - Distributed monitoring agents
 - Configurable two-host incident correlation
+- Experimental multi-host correlation for 2–128 configured hosts
+- Structured diagnostic evidence and advisory recommendations
+- Versioned MQTT diagnostics contract
+- Configurable logical dependency graphs
+- Advisory downstream impact analysis
+- Extended Docker, service and hardware evidence
 - HTTP availability and response times
 - Verified public HTTPS certificate monitoring
 - Cloudflare Tunnel connections and redundancy
@@ -62,9 +97,22 @@ infrastructure, using native MQTT Discovery.
                               Home Assistant
 
 Agents collect measurements independently.
-The correlation engine compares fresh snapshots
-from two configured hosts and classifies symptoms
-without claiming a proven root cause.
+
+The default correlation engine compares fresh snapshots
+from two configured hosts.
+
+Experimental multi-host mode evaluates observations
+from two to 128 explicitly configured monitoring hosts.
+
+The engine classifies observed symptoms without claiming
+a proven physical root cause.
+
+Logical dependency graphs optionally describe potential
+downstream impact without changing observed component status.
+
+See [multi-host correlation](docs/multi-host-correlation.md),
+[dependency graphs](docs/dependency-graph.md) and
+[structured evidence](docs/diagnostic-evidence.md).
 
 ## Home Assistant OS app
 
@@ -111,6 +159,58 @@ To install both services on one host:
 Configure distinct node IDs on the two monitored hosts.
 Set correlation_nodes to those same two IDs in the
 correlation host configuration.
+
+### Optional distributed intelligence
+
+Existing deployments require no configuration changes.
+
+For experimental multi-host correlation on Linux, configure
+the following fields in config.json:
+
+    "correlation_mode": "multi_host",
+    "correlation_nodes": [
+      "primary",
+      "secondary",
+      "third-host"
+    ]
+
+The default correlation_mode remains legacy.
+
+Multi-host mode maintains separate history for each configured
+host group. The first two hosts retain their compatibility roles.
+
+To enable logical dependency analysis, follow the
+[dependency graph configuration guide](docs/dependency-graph.md).
+
+### First successful diagnostic report
+
+1. Confirm that configured monitoring agents are online.
+2. Verify fresh observations from the configured sources.
+3. Review the correlation status and confirmation state.
+4. Interpret recommendations together with the underlying evidence.
+
+Unknown or stale observations must not be interpreted
+as a confirmed healthy system.
+
+### Diagnostics consumers
+
+Versioned MQTT reports are published through:
+
+    infrastructure_monitor/correlation/diagnostics/v1
+
+Optional topology reports are published through:
+
+    infrastructure_monitor/correlation/topology/v1
+
+Both transports use non-retained observations.
+Consumers must independently verify data freshness
+and service availability.
+
+See the [diagnostics contract](docs/diagnostics-contract-v1.md)
+and [extended diagnostic evidence](docs/extended-diagnostics.md).
+
+For infrastructure visualization, explore
+[Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc).
 
 ## Home Assistant
 
@@ -177,7 +277,14 @@ measurements provide supplemental diagnostic evidence.
 
 ## Limitations
 
-- Correlation currently supports exactly two configured hosts.
+- Legacy mode and native HAOS configuration support exactly two hosts.
+- Experimental Linux multi-host mode accepts 2–128 hosts.
+- Live synthetic MQTT validation covered two and three hosts.
+- Maximum-scale performance has not yet been validated.
+- Extended measurements may be cached and remain advisory.
+- Logical topology is configured, not physically discovered.
+- Potential dependency impact is not an observed component failure.
+- Native HAOS installation and production upgrade validation remain pending.
 - Only one correlation engine per MQTT namespace is supported.
 - Public HTTPS checks inspect the served certificate,
   not a private origin certificate behind Cloudflare.
