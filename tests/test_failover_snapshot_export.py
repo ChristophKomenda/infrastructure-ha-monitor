@@ -1,12 +1,26 @@
 import importlib.util
 import os
 import sqlite3
+from contextlib import closing
 import time
 import unittest
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+
+# Allow independent execution of this test module.
+import sys as _sys
+from pathlib import Path as _Path
+
+_sys.path.insert(
+    0,
+    str(
+        _Path(__file__).resolve().parents[1]
+        / "src"
+        / "infrastructure_ha_monitor"
+    ),
+)
 
 from network_resilience_history import (
     collect_network_history,
@@ -61,7 +75,7 @@ class SnapshotExportTests(unittest.TestCase):
     def test_wal_snapshot(self):
         self.export()
 
-        with sqlite3.connect(self.target) as conn:
+        with closing(sqlite3.connect(self.target)) as conn:
             self.assertEqual(
                 conn.execute(
                     "SELECT value FROM samples"
@@ -72,7 +86,7 @@ class SnapshotExportTests(unittest.TestCase):
     def test_snapshot_journal_mode(self):
         self.export()
 
-        with sqlite3.connect(self.target) as conn:
+        with closing(sqlite3.connect(self.target)) as conn:
             self.assertEqual(
                 conn.execute(
                     "PRAGMA journal_mode"
@@ -90,7 +104,7 @@ class SnapshotExportTests(unittest.TestCase):
         self.conn.commit()
         self.export()
 
-        with sqlite3.connect(self.target) as conn:
+        with closing(sqlite3.connect(self.target)) as conn:
             self.assertEqual(
                 conn.execute(
                     "SELECT COUNT(*) FROM samples"
