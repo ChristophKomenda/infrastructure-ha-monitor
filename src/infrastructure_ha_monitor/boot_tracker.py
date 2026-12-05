@@ -23,7 +23,7 @@ class BootTracker:
         try:
             boot_id = str(uuid.UUID(boot_id))
             timestamp = float(timestamp)
-        except (ValueError, TypeError, AttributeError):
+        except (ValueError, TypeError, AttributeError, OverflowError):
             return
 
         if not math.isfinite(timestamp):
@@ -90,7 +90,7 @@ class BootTracker:
                 "host_diagnostics"
             ]["boot_id"]
 
-        except (KeyError, TypeError, ValueError):
+        except (KeyError, TypeError, ValueError, OverflowError):
             return
 
         self.observe(node, boot_id, timestamp)

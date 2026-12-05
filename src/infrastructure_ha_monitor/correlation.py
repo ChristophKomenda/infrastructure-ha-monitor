@@ -2,6 +2,7 @@
 
 import time
 import math
+from snapshot_validation import finite_number
 from hardware_health import warning as hardware_warning
 
 
@@ -48,19 +49,24 @@ def correlate(
             )
 
         if (
-            snapshot.get("schema_version") != 1
+            type(snapshot.get("schema_version")) is not int
+            or snapshot.get("schema_version") != 1
             or snapshot.get("node_id") != node
         ):
             return result(
                 "unknown", "invalid_snapshot", node
             )
 
-        try:
-            age = now - float(snapshot["timestamp"])
-        except (KeyError, TypeError, ValueError):
+        timestamp = finite_number(
+            snapshot.get("timestamp")
+        )
+
+        if timestamp is None:
             return result(
                 "unknown", "invalid_timestamp", node
             )
+
+        age = now - timestamp
 
         if not math.isfinite(age):
             return result(
@@ -96,6 +102,16 @@ def correlate(
             "unknown", "invalid_snapshot_data",
             "Snapshot data must be an object",
         )
+
+    for data in (p, s):
+        if not isinstance(
+            data.get("infrastructure", {}), dict
+        ):
+            return result(
+                "unknown",
+                "invalid_snapshot_data",
+                "Invalid infrastructure measurements",
+            )
 
     pn = p.get("network", {})
     sn = s.get("network", {})
