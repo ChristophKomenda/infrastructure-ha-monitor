@@ -1,6 +1,5 @@
 # Infrastructure HA Monitor — Distributed Intelligence for Home Assistant
 
-> **Stable release preparation:** v1.5.0 is being prepared for HACS distribution. See GitHub Releases for currently available versions.
 
 
 **Observe. Correlate. Understand.**
