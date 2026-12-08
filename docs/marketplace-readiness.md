@@ -2,8 +2,9 @@
 
 - Repository: ChristophKomenda/infrastructure-ha-monitor
 - Integration domain: infrastructure_ha_monitor
-- Current companion version: 1.5.0
-- Proposed stable product release: v1.5.0
+- Current companion version: 1.5.1
+- Previous stable release: v1.5.0
+- Maintenance release candidate: v1.5.1
 
 ## Release checklist
 

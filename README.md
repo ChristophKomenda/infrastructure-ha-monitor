@@ -1,6 +1,11 @@
 # Infrastructure HA Monitor — Distributed Intelligence for Home Assistant
 
 
+**Stable Home Assistant integration:** [Latest published release](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/latest). Development milestone notes below describe their respective historical versions.
+
+The HAOS application is versioned independently from the native Home Assistant integration.
+
+
 
 **Observe. Correlate. Understand.**
 
@@ -25,7 +30,7 @@ infrastructure using native MQTT Discovery.
 [![CI](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/ci.yml)
 [![Releases](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-ha-monitor?include_prereleases)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases)
 
-> **Latest published release candidate: v1.5.0-rc.1**
+> **Previous development milestone: v1.5.0-rc.1**
 >
 > Experimental distributed intelligence features are opt-in.
 > Existing two-host correlation remains the default.
