@@ -407,8 +407,8 @@ and hardware evidence to incident correlation. See [setup and limitations](docs/
 
 ## Optional HACS companion integration
 
-An experimental native Home Assistant companion is
-available for existing Infrastructure HA Monitor agents.
+A native Home Assistant companion is available for
+existing Infrastructure HA Monitor agents.
 
 The companion adds UI-based configuration, agent snapshot
 freshness monitoring and safe diagnostics without duplicating
@@ -417,7 +417,10 @@ existing MQTT Discovery measurements.
 See the [HACS companion guide](docs/HACS-COMPANION.md).
 
 The standalone Linux agents remain required.
-Runtime validation is pending.
+Companion installation, configuration and MQTT runtime
+were validated in an isolated Home Assistant environment
+using synthetic fixtures. This does not establish full
+physical multi-host or HAOS runtime compatibility.
 
 <!-- github-sponsors:begin -->
 
