@@ -2,32 +2,16 @@
 
 - Repository: ChristophKomenda/infrastructure-ha-monitor
 - Integration domain: infrastructure_ha_monitor
-- Current companion version: 1.5.1
-- Previous stable release: v1.5.0
-- Maintenance release candidate: v1.5.1
+- Companion version: 1.5.2
+- Previous published maintenance release: [v1.5.1](releases/v1.5.1.md)
+- HACS default catalog submission: [hacs/default#15899](https://github.com/hacs/default/pull/15899)
 
-## Release checklist
+## Distribution and validation
 
-- [x] HACS metadata present
-- [x] Integration manifest present
-- [x] Local brand icon dimensions normalized
-- [x] High-resolution icon provided
-- [x] HACS validation configured
-- [x] Hassfest configured
-- [x] No explicit HACS ignore key detected
-- [ ] Review visual branding quality
-- [ ] Verify version consistency
-- [ ] Complete regression validation
-- [ ] Verify isolated Home Assistant installation
-- [ ] Verify upgrade compatibility
-- [ ] Verify runtime compatibility
-- [ ] Verify failure and recovery behavior
-- [ ] Verify release packaging
-- [ ] Complete successful HACS and Hassfest jobs
-- [ ] Publish stable release
-- [ ] Submit HACS catalog pull request
+The native companion is stable, with HACS metadata, a manifest and local brand assets. Refer to the [installation and setup guide](HACS-COMPANION.md) for Marketplace/HACS and custom repository installation.
 
-External runtimes must be installed separately
-where applicable.
+Repository CI includes regression tests, HACS and Hassfest validation. Publication of a new release requires successful checks on its release commit.
 
-No production deployment is part of this preparation.
+Historical isolated installation, upgrade and MQTT failure/recovery evidence is recorded in [v1.5.0](releases/v1.5.0.md); the fixtures were synthetic and do not establish exhaustive production or HAOS runtime compatibility.
+
+Default catalog inclusion is a separate maintainer review. External Linux agents remain required, and the independently versioned HAOS application is experimental. No new production deployment is part of this maintenance release.

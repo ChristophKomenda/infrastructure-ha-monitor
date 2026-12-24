@@ -1,6 +1,6 @@
 # Infrastructure HA Monitor Companion
 
-Stable native Home Assistant integration (v1.5.1) for existing
+Stable native Home Assistant integration (v1.5.2) for existing
 Infrastructure HA Monitor agents. Local brand icons and logos are
 included in the integration's `brand/` directory.
 
@@ -57,12 +57,12 @@ Diagnostics expose only selected watchdog metadata.
 
 ## Validation scope
 
-The published v1.5.1 maintenance release builds on isolated Home Assistant
+The v1.5.2 maintenance release builds on isolated Home Assistant
 Container validation of installation, configuration, MQTT snapshot
 monitoring, timeout/recovery and upgrade behavior using synthetic fixtures.
 
 See the [v1.5.0 validation evidence](releases/v1.5.0.md) and
-[v1.5.1 maintenance release](releases/v1.5.1.md).
+[v1.5.2 maintenance release](releases/v1.5.2.md).
 This evidence does not establish exhaustive physical-agent or production
 runtime compatibility. The separately versioned HAOS app remains experimental.
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.5.2] - 2026-12-24
+
+### Documentation and maintenance
+
+- Address HACS review feedback ([hacs/default#15899](https://github.com/hacs/default/pull/15899)).
+- Describe the stable native integration, HACS/Marketplace installation, custom repository fallback and configuration flow.
+- Explain agent node ID, maximum snapshot age and the connectivity watchdog's diagnostic meaning.
+- Clarify bundled branding and the independent experimental HAOS app.
+- Synchronize repository and native integration version metadata.
+- Preserve historical validation evidence and existing runtime behavior, dependencies and HAOS app version.
+
+See the [v1.5.2 release notes](docs/releases/v1.5.2.md).
+Earlier stable maintenance notes: [v1.5.1](docs/releases/v1.5.1.md) and [v1.5.0](docs/releases/v1.5.0.md).
+
 ## [1.5.0-rc.1] - 2026-12-05
 
 ### Added
