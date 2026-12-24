@@ -1,7 +1,7 @@
 # Infrastructure HA Monitor — Distributed Intelligence for Home Assistant
 
 
-**Stable Home Assistant integration:** [Latest published release](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/latest). Development milestone notes below describe their respective historical versions.
+**Stable Home Assistant integration (v1.5.1):** [Latest published release](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/latest). Development milestone notes below describe their respective historical versions.
 
 The HAOS application is versioned independently from the native Home Assistant integration.
 
@@ -30,30 +30,65 @@ infrastructure using native MQTT Discovery.
 [![CI](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/ci.yml)
 [![Releases](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-ha-monitor?include_prereleases)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases)
 
-> **Previous development milestone: v1.5.0-rc.1**
->
-> Experimental distributed intelligence features are opt-in.
-> Existing two-host correlation remains the default.
->
-> Validated with 459 regression tests, an isolated real MQTT
-> broker, two-host and three-host synthetic agent scenarios,
-> SQLite integrity checks and a local HAOS container build
-> and module smoke test.
->
-> Production deployment and native HAOS runtime validation
-> remain pending.
+Historical development and validation evidence: [v1.5.0-rc.1](docs/releases/v1.5.0-rc.1.md) and [v1.5.0](docs/releases/v1.5.0.md). The independently versioned HAOS app remains experimental.
 
 <!-- ux-guided-entry -->
 ## Choose your monitoring path
 
 **See whether your server, Docker containers or network are having problems — from Home Assistant.**
 
+- **Home Assistant integration:** [Install and configure the native companion](#home-assistant-integration).
 - **Home Assistant OS:** [App instructions](#home-assistant-os-app).
 - **Linux or Raspberry Pi:** [Requirements](#requirements) and [installation](#installation).
 - **Multiple hosts:** Review [architecture](#architecture).
 - **Already collecting metrics:** Explore [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc).
 
 **First success:** Verify fresh MQTT discovery entities. Review [limitations](#limitations) before interpreting incident classifications.
+
+## Home Assistant integration
+
+The stable native **Infrastructure HA Monitor** companion is installed
+in Home Assistant for existing Linux monitoring agents. Enable the
+Home Assistant MQTT integration and configure at least one external
+agent first (see [Linux installation](#installation)). MQTT Discovery
+continues to register all existing measurement entities automatically;
+the native integration adds one agent connectivity watchdog per configured agent.
+
+### Install and set up
+
+1. Open HACS (Marketplace in Home Assistant 2026.11 and newer).
+2. Search for **Infrastructure HA Monitor** and open the integration.
+   If it is not listed, open the three-dot menu in HACS, choose **Custom
+   repositories**, add `https://github.com/ChristophKomenda/infrastructure-ha-monitor`
+   with category **Integration**, and search again.
+3. Select **Download**, confirm the latest stable release, and restart Home Assistant.
+4. Go to **Settings → Devices & services → Add integration** and select
+   **Infrastructure HA Monitor**.
+5. Enter the **Agent node ID** from the agent's configuration (for example,
+   `primary`) and **Maximum snapshot age (seconds)**. The default is
+   120 seconds (allowed range: 30–3600); choose a value that accommodates
+   the agent's publishing interval.
+6. Submit the form and repeat for each additional agent using its own node ID.
+
+### Verify the agent watchdog
+
+The diagnostic **Agent watchdog** connectivity binary sensor checks the
+existing MQTT snapshot every 10 seconds. Connected means a fresh,
+available version-1 snapshot with the configured node ID and a valid
+timestamp was found. Disconnected means the snapshot is missing,
+unavailable, stale or invalid; inspect the `reason`, `snapshot_entity`
+and `max_age` attributes to troubleshoot. Keep host clocks synchronized.
+
+A connected watchdog does **not** mean every monitored service is healthy.
+The companion does not duplicate MQTT Discovery measurements, run the
+Linux agents or require separate MQTT credentials.
+
+Stable v1.5.1 includes local branding and the companion. Installation,
+configuration, MQTT runtime and upgrade behavior were validated in an
+isolated Home Assistant Container environment using synthetic snapshots.
+This is not a claim of exhaustive physical-agent, production or HAOS app
+validation. See the [companion guide](docs/HACS-COMPANION.md) and
+[historical validation evidence](docs/releases/v1.5.0.md).
 
 ## Features
 
@@ -218,13 +253,6 @@ and [extended diagnostic evidence](docs/extended-diagnostics.md).
 
 For infrastructure visualization, explore
 [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc).
-
-## Home Assistant
-
-Enable the MQTT integration in Home Assistant.
-
-Entities are automatically registered through MQTT Discovery.
-No custom Home Assistant component or dashboard is required.
 
 ## Security
 
@@ -409,23 +437,6 @@ for configuration and migration notes.
 
 Generic Linux and optional Pironman diagnostics supply normalized resource-pressure
 and hardware evidence to incident correlation. See [setup and limitations](docs/hardware-health.md).
-
-## Optional HACS companion integration
-
-A native Home Assistant companion is available for
-existing Infrastructure HA Monitor agents.
-
-The companion adds UI-based configuration, agent snapshot
-freshness monitoring and safe diagnostics without duplicating
-existing MQTT Discovery measurements.
-
-See the [HACS companion guide](docs/HACS-COMPANION.md).
-
-The standalone Linux agents remain required.
-Companion installation, configuration and MQTT runtime
-were validated in an isolated Home Assistant environment
-using synthetic fixtures. This does not establish full
-physical multi-host or HAOS runtime compatibility.
 
 <!-- github-sponsors:begin -->
 
