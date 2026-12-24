@@ -1,7 +1,7 @@
 # Infrastructure HA Monitor — Distributed Intelligence for Home Assistant
 
 
-**Stable Home Assistant integration (v1.5.1):** [Latest published release](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/latest). Development milestone notes below describe their respective historical versions.
+**Stable Home Assistant integration (v1.5.2):** [Latest published release](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/latest). Historical milestone and validation notes are linked below.
 
 The HAOS application is versioned independently from the native Home Assistant integration.
 
@@ -83,7 +83,7 @@ A connected watchdog does **not** mean every monitored service is healthy.
 The companion does not duplicate MQTT Discovery measurements, run the
 Linux agents or require separate MQTT credentials.
 
-Stable v1.5.1 includes local branding and the companion. Installation,
+Stable v1.5.2 includes local branding and the companion. Installation,
 configuration, MQTT runtime and upgrade behavior were validated in an
 isolated Home Assistant Container environment using synthetic snapshots.
 This is not a claim of exhaustive physical-agent, production or HAOS app
