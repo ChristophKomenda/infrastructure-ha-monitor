@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.5.3] - 2026-12-27
+
+### Fixed
+
+- Report the actual installed software version in MQTT discovery instead of hard-coding `1.3.0` ([#18](https://github.com/ChristophKomenda/infrastructure-ha-monitor/issues/18), thanks to [@fidpa](https://github.com/fidpa); [#35](https://github.com/ChristophKomenda/infrastructure-ha-monitor/pull/35)).
+- Derive the independent HAOS runtime version from the app configuration during the image build.
+- Cover all discovery version fields and HAOS version generation with regression tests.
+- Synchronize repository and native companion version metadata; preserve the independent experimental HAOS app version, MQTT identities and dependencies.
+
+See the [v1.5.3 release notes](docs/releases/v1.5.3.md).
+
 ## [1.5.2] - 2026-12-24
 
 ### Documentation and maintenance
