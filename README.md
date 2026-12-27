@@ -1,7 +1,7 @@
 # Infrastructure HA Monitor — Distributed Intelligence for Home Assistant
 
 
-**Stable Home Assistant integration (v1.5.2):** [Latest published release](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/latest). Historical milestone and validation notes are linked below.
+**Stable Home Assistant integration (v1.5.3):** [Latest published release](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/latest). Historical milestone and validation notes are linked below.
 
 The HAOS application is versioned independently from the native Home Assistant integration.
 
