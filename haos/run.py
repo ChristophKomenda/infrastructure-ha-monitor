@@ -5,6 +5,20 @@ import sys
 from pathlib import Path
 
 
+def app_version(path):
+    """Read the top-level, quoted version from the app's config.yaml."""
+    matches = re.findall(
+        r'^version:[ 	]*"([^"\r\n]+)"[ 	]*$',
+        path.read_text(encoding="utf-8"),
+        re.MULTILINE,
+    )
+    if len(matches) != 1 or not re.fullmatch(
+        r"\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?", matches[0]
+    ):
+        raise ValueError("Invalid HAOS app version in config.yaml")
+    return matches[0]
+
+
 def build_config(options):
     nodes = [options['primary_node'], options['secondary_node']]
     if len(set(nodes)) != 2 or not all(re.fullmatch(r'[a-zA-Z0-9_-]+', n) for n in nodes):
