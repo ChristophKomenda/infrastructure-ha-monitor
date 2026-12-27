@@ -2,8 +2,8 @@
 
 - Repository: ChristophKomenda/infrastructure-ha-monitor
 - Integration domain: infrastructure_ha_monitor
-- Companion version: 1.5.2
-- Previous published maintenance release: [v1.5.1](releases/v1.5.1.md)
+- Companion version: 1.5.3
+- Previous published maintenance release: [v1.5.2](releases/v1.5.2.md)
 - HACS default catalog submission: [hacs/default#15899](https://github.com/hacs/default/pull/15899)
 
 ## Distribution and validation
