@@ -30,6 +30,7 @@ from diagnostics import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
+SOFTWARE_VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 CONFIG = json.loads((ROOT / "config.json").read_text())
 
 SENSOR_DETAIL_LEVEL = validate_level(
@@ -218,7 +219,7 @@ def discovery(
             "identifiers": [f"{NODE}_{slug(device)}"],
             "name": device_name(device),
             "manufacturer": "Infrastructure HA Monitor",
-            "sw_version": "1.3.0",
+            "sw_version": SOFTWARE_VERSION,
         },
     }
 
@@ -314,7 +315,7 @@ def register_entities():
                 ],
                 "name": device_name("Infrastructure"),
                 "manufacturer": "Infrastructure HA Monitor",
-                "sw_version": "1.3.0",
+                "sw_version": SOFTWARE_VERSION,
             },
         }),
     )

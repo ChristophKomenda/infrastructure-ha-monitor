@@ -41,6 +41,7 @@ from snapshot_validation import (
 
 
 ROOT = Path(__file__).resolve().parents[2]
+SOFTWARE_VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 CONFIG = json.loads((ROOT / "config.json").read_text())
 
 MODE, NODES = runtime_config(CONFIG)
@@ -142,7 +143,7 @@ def register_entities():
                 ],
                 "name": "Infrastructure Correlation",
                 "manufacturer": "Infrastructure HA Monitor",
-                "sw_version": "1.3.0",
+                "sw_version": SOFTWARE_VERSION,
             },
         }
 
