@@ -18,6 +18,12 @@ A lightweight, local-first Python monitoring system for Linux,
 Raspberry Pi, Docker, Cloudflare Tunnel and self-hosted
 infrastructure using native MQTT Discovery.
 
+[![Open in HACS / Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=infrastructure-ha-monitor&category=integration)
+
+**Infrastructure HA Monitor** is included in the [HACS default catalog](https://github.com/hacs/default/pull/15899). HACS installs the native companion for existing monitoring agents. A running external agent and Home Assistant MQTT are required.
+
+[Native companion setup](#home-assistant-integration) · [Install a Linux agent](#installation) · [HAOS app (experimental)](#home-assistant-os-app)
+
 - **Observe:** Monitor hosts, Docker containers, webservices
   and network connectivity.
 - **Correlate:** Compare independent observations and identify
