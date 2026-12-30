@@ -24,6 +24,10 @@ infrastructure using native MQTT Discovery.
 
 [Native companion setup](#home-assistant-integration) · [Install a Linux agent](#installation) · [HAOS app (experimental)](#home-assistant-os-app)
 
+[![CI](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/ci.yml)
+[![HACS & Hassfest](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/hacs.yml)
+[![Releases](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-ha-monitor?include_prereleases)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases)
+
 - **Observe:** Monitor hosts, Docker containers, webservices
   and network connectivity.
 - **Correlate:** Compare independent observations and identify
@@ -32,9 +36,6 @@ infrastructure using native MQTT Discovery.
   dependency impact and actionable recommendations.
 
 **Local by design. Evidence before conclusions.**
-
-[![CI](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/actions/workflows/ci.yml)
-[![Releases](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-ha-monitor?include_prereleases)](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases)
 
 Historical development and validation evidence: [v1.5.0-rc.1](docs/releases/v1.5.0-rc.1.md) and [v1.5.0](docs/releases/v1.5.0.md). The independently versioned HAOS app remains experimental.
 
