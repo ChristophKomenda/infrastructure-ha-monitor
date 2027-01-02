@@ -1,0 +1,65 @@
+name: HAOS Container Runtime
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime:
+    name: HAOS runtime (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build HAOS image
+        run: docker build --pull --tag infra-haos-test haos
+
+      - name: Check runtime and dependencies
+        run: |
+          docker run --rm --network none --entrypoint python infra-haos-test --version
+          docker run --rm --network none --entrypoint python infra-haos-test -m pip check
+          docker run --rm --network none --entrypoint python infra-haos-test -m compileall -q /app/src
+
+      - name: Run HAOS packaging and core tests in the image
+        run: |
+          docker run --rm --network none --entrypoint python \
+            -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo \
+            infra-haos-test -m unittest discover -s tests -v
+
+      - name: Smoke-test app startup and shutdown without external MQTT
+        shell: bash
+        run: |
+          set -euo pipefail
+          data_dir="$(mktemp -d)"
+          cat >"$data_dir/options.json" <<'JSON'
+          {"primary_node":"primary","secondary_node":"secondary","mqtt_host":"127.0.0.1","mqtt_port":8883,"mqtt_username":"ci-test","mqtt_password":"ci-only-placeholder","mqtt_tls":true}
+          JSON
+
+          container="$(docker run -d --network none -v "$data_dir:/data" infra-haos-test)"
+          trap 'docker logs "$container"; docker rm -f "$container" >/dev/null' EXIT
+
+          ready=false
+          for attempt in {1..20}; do
+            if docker exec "$container" python -c 'import json, pathlib, sqlite3; p = pathlib.Path("/data"); assert json.loads((p / "config.json").read_text())["correlation_nodes"] == ["primary", "secondary"]; assert any((p / "history").glob("*.sqlite3")); assert b"correlation_service.py" in pathlib.Path("/proc/1/cmdline").read_bytes()'; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" = true
+          sleep 2
+          test "$(docker inspect -f '{{.State.Running}}' "$container")" = true
+          docker stop --time 15 "$container"
+          test "$(docker inspect -f '{{.State.ExitCode}}' "$container")" = 0
