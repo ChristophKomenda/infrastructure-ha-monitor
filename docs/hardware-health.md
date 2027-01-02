@@ -10,6 +10,8 @@ For a Pironman endpoint representing the same monitored host:
 
     "hardware_health": {"enabled": true, "provider": "pironman", "host": "192.0.2.10", "port": 34001}
 
+The optional Pironman SDK requires Python 3.12 or newer; the core Linux
+agent remains compatible with Python 3.11.
 Install the optional SDK into the agent virtual environment with
 `.venv/bin/python -m pip install -r requirements-pironman.txt`.
 The SDK uses local HTTP; use trusted networks only. No control requests are made.
